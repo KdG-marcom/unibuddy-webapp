@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T11:55:03.278Z",
+ "updated": "2026-12-15T02:52:37.108Z",
  "paginas": {
   "/accountancy-fiscaliteit": {
    "opleiding": "Accountancy-Fiscaliteit",
@@ -322,6 +322,10 @@
     {
      "naam": "Ciara",
      "url": "https://api.unibuddy.co/og/karel-de-grote-hogeschool/buddies/students/693adcae94da9b29df3f7571"
+    },
+    {
+     "naam": "Kyara",
+     "url": "https://api.unibuddy.co/og/karel-de-grote-hogeschool/buddies/students/6b01af72ad825f9a9b0f688f"
     },
     {
      "naam": "Romy",

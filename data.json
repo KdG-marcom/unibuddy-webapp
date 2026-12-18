@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T02:52:37.108Z",
+ "updated": "2026-12-18T14:54:49.577Z",
  "paginas": {
   "/accountancy-fiscaliteit": {
    "opleiding": "Accountancy-Fiscaliteit",
@@ -333,7 +333,7 @@
     }
    ]
   },
-  "/opleidingen/bachelor-en-graduaatsopleidingen/human-resources-management": {
+  "/opleidingen/alle-bachelors-en-graduaten/human-resources-management": {
    "opleiding": "Human Resources Management",
    "studenten": [
     {
@@ -342,7 +342,7 @@
     }
    ]
   },
-  "/opleidingen/bachelor-en-graduaatsopleidingen/medische-beeldvorming-en-radiotherapie": {
+  "/opleidingen/alle-bachelors-en-graduaten/medische-beeldvorming-en-radiotherapie": {
    "opleiding": "Medische Beeldvorming en Radiotherapie",
    "studenten": [
     {

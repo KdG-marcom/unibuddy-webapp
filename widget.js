@@ -6,6 +6,8 @@
  * De widget herkent de opleiding aan het adres van de pagina en toont de chat-studenten als tekstlinks.
  * De data komt uit data.json (zelfde map), elk uur ververst vanuit Airtable. Teksten en links: inhoud.json.
  * Geen eigen opmaak: alleen <p> en <a>, zodat de CSS van de website (ook de nieuwe) het blok opmaakt.
+ * Na het vullen zet de widget haar <p>'s naast de div en verbergt ze de lege div: de nieuwe site geeft alleen
+ * witruimte aan elementen die rechtstreeks in het tekstblok staan (.app-wysiwyg > *), niet aan wat in een div zit.
  */
 (function () {
   "use strict";
@@ -72,7 +74,7 @@
   //   link_type = student | alle, opleiding, student (voornaam, leeg bij "alle"), link_url.
   // Via gtag als de site die heeft, anders via de dataLayer van Google Tag Manager. Zonder een van beide gebeurt er niets.
   var opleidingNaam = "";
-  root.addEventListener("click", function (e) {
+  function meetKlik(e) {
     var a = e.target && e.target.closest ? e.target.closest("a[data-kdg-chat]") : null;
     if (!a) return;
     var soort = a.getAttribute("data-kdg-chat");
@@ -81,7 +83,22 @@
       if (typeof window.gtag === "function") window.gtag("event", "unibuddy_click", params);
       else if (Array.isArray(window.dataLayer)) window.dataLayer.push(Object.assign({ event: "unibuddy_click" }, params));
     } catch (err) { /* meten mag de link nooit blokkeren */ }
-  });
+  }
+
+  // Zet de inhoud naast de div in plaats van erin, en verberg de (nu lege) div.
+  // Zo zijn de <p>'s directe kinderen van het tekstblok en krijgen ze de witruimte van de site.
+  // De div blijft bestaan als herkenningspunt (id) en zodat het script geen tweede keer start.
+  function plaats(html) {
+    root.innerHTML = html;
+    var ouder = root.parentNode;
+    if (!ouder) { root.addEventListener("click", meetKlik); return; }
+    while (root.firstChild) {
+      var kind = root.firstChild;
+      ouder.insertBefore(kind, root);
+      if (kind.addEventListener) kind.addEventListener("click", meetKlik);
+    }
+    root.hidden = true;
+  }
 
   function toon(data, inh) {
     var c = samenvoegen(inh), T = c.teksten[taal] || c.teksten.nl, alleUrl = c.links.alle[taal] || c.links.alle.nl;
@@ -90,16 +107,16 @@
     // Met data-titel="1" op de div toont de widget zelf het icoon en de titel, maar alleen als er nog geen titel boven staat.
     var kop = root.dataset.titel && !heeftTitel ? '<p' + (c.klassen.icoon ? ' class="' + esc(c.klassen.icoon) + '"' : "") + "></p><h5>" + esc(T.titel) + "</h5>" : "";
     if (!studenten.length) {
-      root.innerHTML = kop + "<p>" + esc(T.leeg) + "</p><p>" + link(alleUrl, T.leegLink, c.klassen.alle, "alle", c.klassen.alleIcoon) + "</p>";
+      plaats(kop + "<p>" + esc(T.leeg) + "</p><p>" + link(alleUrl, T.leegLink, c.klassen.alle, "alle", c.klassen.alleIcoon) + "</p>");
       return;
     }
     opleidingNaam = p.opleiding || "";
     var links = studenten.map(function (s) { return link(s.url, s.naam, c.klassen.student, "student"); });
     var namen = links.length === 1 ? links[0] : links.slice(0, -1).join(", ") + " " + esc(T.of) + " " + links[links.length - 1];
-    root.innerHTML = kop +
+    plaats(kop +
       "<p>" + esc(T.intro).split("{opleiding}").join(esc(p.opleiding)) + "</p>" +
       "<p>" + esc(T.chat).split("{namen}").join(namen) + "</p>" +
-      "<p>" + link(alleUrl, T.alle, c.klassen.alle, "alle", c.klassen.alleIcoon) + "</p>";
+      "<p>" + link(alleUrl, T.alle, c.klassen.alle, "alle", c.klassen.alleIcoon) + "</p>");
   }
 
   var haal = function (url) { return fetch(url, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); };

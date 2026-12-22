@@ -39,7 +39,7 @@ De widget herkent de opleiding aan het adres van de pagina. Dezelfde code werkt 
 
 ## Geen eigen opmaak
 
-De widget schrijft alleen `<p>` en `<a>`. De CSS van de website maakt het blok op, ook na de overgang naar de nieuwe site. Wil je toch een klasse van de site op de links (bijvoorbeeld knoppen), vul die dan in bij `klassen` in `inhoud.json`.
+De widget schrijft alleen `<p>` en `<a>`. De CSS van de website maakt het blok op, ook na de overgang naar de nieuwe site. Na het vullen zet de widget haar `<p>`'s naast de div en verbergt ze de lege div: de nieuwe site geeft alleen witruimte aan elementen die rechtstreeks in het tekstblok staan (`.app-wysiwyg > *`), niet aan wat in een div zit. Wil je toch een klasse van de site op de links (bijvoorbeeld knoppen), vul die dan in bij `klassen` in `inhoud.json`.
 
 ## Analytics
 
